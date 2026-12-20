@@ -1,0 +1,179 @@
+{
+  "p4_t1": {
+    "task_id": "p4_t1",
+    "phase_id": "phase_4",
+    "name": "Implement Metric Tool Generator Agent",
+    "description": "Create agent that generates metric tools from specifications",
+    "status": "pending",
+    "priority": 1,
+    "assigned_to": null,
+    "dependencies": [],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p4_t2": {
+    "task_id": "p4_t2",
+    "phase_id": "phase_4",
+    "name": "Create tool generation prompts",
+    "description": "Design prompts for LLM-based tool generation",
+    "status": "pending",
+    "priority": 2,
+    "assigned_to": null,
+    "dependencies": [
+      "p4_t1"
+    ],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p4_t3": {
+    "task_id": "p4_t3",
+    "phase_id": "phase_4",
+    "name": "Implement code regeneration on errors",
+    "description": "Handle tool generation failures with retry logic",
+    "status": "pending",
+    "priority": 2,
+    "assigned_to": null,
+    "dependencies": [
+      "p4_t1"
+    ],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p4_t4": {
+    "task_id": "p4_t4",
+    "phase_id": "phase_4",
+    "name": "Integrate with tool registry",
+    "description": "Register generated tools in the tool registry",
+    "status": "pending",
+    "priority": 2,
+    "assigned_to": null,
+    "dependencies": [
+      "p4_t1",
+      "p4_t2"
+    ],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p9_t1": {
+    "task_id": "p9_t1",
+    "phase_id": "phase_9",
+    "name": "Complete LangGraph workflow integration",
+    "description": "Finish end-to-end LangGraph workflow implementation",
+    "status": "pending",
+    "priority": 1,
+    "assigned_to": null,
+    "dependencies": [],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p9_t2": {
+    "task_id": "p9_t2",
+    "phase_id": "phase_9",
+    "name": "Implement Master Orchestrator",
+    "description": "Create the master orchestrator for multi-phase coordination",
+    "status": "pending",
+    "priority": 1,
+    "assigned_to": null,
+    "dependencies": [
+      "p9_t1"
+    ],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p9_t3": {
+    "task_id": "p9_t3",
+    "phase_id": "phase_9",
+    "name": "Integrate all agents end-to-end",
+    "description": "Connect Research \u2192 Strategy \u2192 Backtest \u2192 Quality Gate",
+    "status": "pending",
+    "priority": 2,
+    "assigned_to": null,
+    "dependencies": [
+      "p9_t1",
+      "p9_t2"
+    ],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p10_t1": {
+    "task_id": "p10_t1",
+    "phase_id": "phase_10",
+    "name": "Add memory system unit tests",
+    "description": "Increase memory system coverage to 80%",
+    "status": "pending",
+    "priority": 1,
+    "assigned_to": null,
+    "dependencies": [],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p10_t2": {
+    "task_id": "p10_t2",
+    "phase_id": "phase_10",
+    "name": "Add hivemind unit tests",
+    "description": "Increase hivemind coverage to 80%",
+    "status": "pending",
+    "priority": 1,
+    "assigned_to": null,
+    "dependencies": [],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p10_t3": {
+    "task_id": "p10_t3",
+    "phase_id": "phase_10",
+    "name": "Add hooks unit tests",
+    "description": "Increase hooks coverage to 80%",
+    "status": "pending",
+    "priority": 2,
+    "assigned_to": null,
+    "dependencies": [],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  },
+  "p10_t4": {
+    "task_id": "p10_t4",
+    "phase_id": "phase_10",
+    "name": "Update API documentation",
+    "description": "Document all public APIs",
+    "status": "pending",
+    "priority": 3,
+    "assigned_to": null,
+    "dependencies": [],
+    "started_at": null,
+    "completed_at": null,
+    "duration_seconds": null,
+    "error_message": null,
+    "metadata": {}
+  }
+}

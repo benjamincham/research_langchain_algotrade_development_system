@@ -1,0 +1,102 @@
+{
+  "export_timestamp": "2026-01-21T20:15:00.000000",
+  "patterns": [
+    {
+      "name": "learned_pattern",
+      "category": "test",
+      "implementation": "test",
+      "usage_count": 1,
+      "successful_uses": 1,
+      "success_rate": 1.0,
+      "first_seen": "2026-01-21T15:22:44.708191",
+      "last_used": "2026-01-21T15:22:44.708191",
+      "metrics": {},
+      "context": {},
+      "pattern_id": "test_learned_pattern_2026-01-21T15:22:44.708191"
+    },
+    {
+      "name": "pydantic_v2_field_override",
+      "category": "pydantic_compatibility",
+      "implementation": "Use Type[...] annotation for field overrides in BaseTool subclasses",
+      "usage_count": 5,
+      "successful_uses": 5,
+      "success_rate": 1.0,
+      "first_seen": "2026-01-21T20:00:00.000000",
+      "last_used": "2026-01-21T20:15:00.000000",
+      "metrics": {},
+      "context": {
+        "problem": "Pydantic v2 enforces strict field override checking. Fields defined on base class cannot be overridden without type annotation.",
+        "solution": "Use type annotation: input_schema: Type[ToolInputSchema] = InputClass instead of input_schema = InputClass",
+        "error_message": "Field 'input_schema' defined on a base class was overridden by a non-annotated attribute. All field definitions, including overrides, require a type annotation."
+      },
+      "pattern_id": "pydantic_v2_field_override_2026-01-21"
+    },
+    {
+      "name": "dict_like_validation_result",
+      "category": "testing_patterns",
+      "implementation": "Add __getitem__ method to validation result classes for dict-like subscript access",
+      "usage_count": 3,
+      "successful_uses": 3,
+      "success_rate": 1.0,
+      "first_seen": "2026-01-21T19:00:00.000000",
+      "last_used": "2026-01-21T20:15:00.000000",
+      "metrics": {},
+      "context": {
+        "problem": "Tests expected dict-like access (result['valid']) but ValidationResult was a custom class",
+        "solution": "Add __getitem__ method that delegates to self.dict().get(key)",
+        "classes_affected": ["ValidationResult", "ErrorInfo", "ToolGenerationResult"]
+      },
+      "pattern_id": "dict_like_validation_result_2026-01-21"
+    },
+    {
+      "name": "mock_class_exclusion",
+      "category": "runtime_validation",
+      "implementation": "Exclude mock classes from tool class detection during runtime validation",
+      "usage_count": 2,
+      "successful_uses": 2,
+      "success_rate": 1.0,
+      "first_seen": "2026-01-21T19:30:00.000000",
+      "last_used": "2026-01-21T20:00:00.000000",
+      "metrics": {},
+      "context": {
+        "problem": "Runtime validation found _MockBaseTool and _MockInputSchema instead of actual test tool classes",
+        "solution": "Add check: obj is not _MockBaseTool and obj is not _MockInputSchema in class detection loop"
+      },
+      "pattern_id": "mock_class_exclusion_2026-01-21"
+    },
+    {
+      "name": "code_preprocessing_for_validation",
+      "category": "runtime_validation",
+      "implementation": "Pre-process code to replace tool_registry imports with mock classes before execution",
+      "usage_count": 2,
+      "successful_uses": 2,
+      "success_rate": 1.0,
+      "first_seen": "2026-01-21T19:30:00.000000",
+      "last_used": "2026-01-21T20:00:00.000000",
+      "metrics": {},
+      "context": {
+        "problem": "Loading real Pydantic BaseTool classes during validation caused field override errors",
+        "solution": "Use regex to remove tool_registry imports and replace class references with mock classes before exec()"
+      },
+      "pattern_id": "code_preprocessing_validation_2026-01-21"
+    },
+    {
+      "name": "ast_annotated_assignment",
+      "category": "code_validation",
+      "implementation": "Support ast.AnnAssign for type-annotated assignments in validator",
+      "usage_count": 1,
+      "successful_uses": 1,
+      "success_rate": 1.0,
+      "first_seen": "2026-01-21T20:00:00.000000",
+      "last_used": "2026-01-21T20:00:00.000000",
+      "metrics": {},
+      "context": {
+        "problem": "Validator only checked ast.Assign but not ast.AnnAssign for input_schema detection",
+        "solution": "Add elif isinstance(node, ast.AnnAssign) branch to detect type-annotated field assignments"
+      },
+      "pattern_id": "ast_annotated_assignment_2026-01-21"
+    }
+  ],
+  "total_patterns": 6,
+  "version": "1.0"
+}
